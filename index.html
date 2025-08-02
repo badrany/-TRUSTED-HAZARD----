@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title> TRUSTED HAZARD </title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+    body {
+     background: linear-gradient(to bottom, #000000, #003300);
+      color: white;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+    .container {
+      text-align: center;
+    }
+    input {
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      width: 220px;
+      font-size: 16px;
+      text-align: center;
+      max-length: 15;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 12px;
+      background-color: #25d366;
+      color: black;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+    button:hover {
+      background-color: #1da851;
+    }
+
+    /* التحذير */
+    .popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #111;
+      padding: 25px 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px #25d366;
+      z-index: 10;
+      text-align: center;
+      display: none;
+      width: 80%;
+      max-width: 300px;
+    }
+
+    .overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(0,0,0,0.6);
+      z-index: 5;
+      display: none;
+    }
+
+    /* شاشة التحميل */
+    #loading {
+      position: fixed;
+      background: black;
+      color: white;
+      font-size: 22px;
+      width: 100%;
+      height: 100%;
+      z-index: 999;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+  
+
+  <div class="overlay" id="overlay" onclick="closePopup()"></div>
+  <div class="popup" id="popup">   ID أولاً يرجي كتابه ال</div>
+
+  <div class="container" id="mainContent">
+    <input id="idInput" type="number" placeholder=" ID اكتب" maxlength="15" oninput="limitLength(this)">
+    <br>
+    <button onclick="handleAction()">واتساب</button>
+  </div>
+
+  <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+  <script>
+    // شاشة تحميل
+    window.onload = function () {
+      setTimeout(() => {
+        document.getElementById("loading").style.display = "none";
+      }, 2000);
+    };
+
+    // تحديد أقصى طول
+    function limitLength(el) {
+      if (el.value.length > 15) {
+        el.value = el.value.slice(0, 15);
+      }
+    }
+
+    function showPopup() {
+      document.getElementById("popup").style.display = "block";
+      document.getElementById("overlay").style.display = "block";
+    }
+
+    function closePopup() {
+      document.getElementById("popup").style.display = "none";
+      document.getElementById("overlay").style.display = "none";
+    }
+
+    function handleAction() {
+      const input = document.getElementById("idInput").value.trim();
+      if (input === "" || input.length === 0) {
+        showPopup();
+        return;
+      }
+
+      // لقطة الشاشة
+      html2canvas(document.body).then(canvas => {
+        const link = document.createElement("a");
+        link.download = "screenshot.png";
+        link.href = canvas.toDataURL();
+        link.click();
+
+        // اذهب إلى واتساب
+        const phoneNumber = "201003553293"; // ← غيّر الرقم هنا
+        const message = encodeURIComponent("تم إدخال ID بنجاح");
+        window.location.href = `https://wa.me/${phoneNumber}?text=${message}`;
+      });
+    }
+  </script>
+</body>
+</html>
